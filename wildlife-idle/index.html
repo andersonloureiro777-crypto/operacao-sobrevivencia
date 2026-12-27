@@ -1,67 +1,99 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#14251e"><title>WildLife Idle</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10231b"><title>WildLife Idle — Fronteira Selvagem</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101a17;color:#f5f0dc;font-family:system-ui,-apple-system,sans-serif}button{font:inherit;border:2px solid #385744;border-radius:10px;background:#294637;color:#fff1c5;padding:9px 11px;font-weight:800}button:disabled{opacity:.35}button:active{transform:translateY(1px)}.wrap{max-width:780px;margin:auto;padding:13px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:23px;font-weight:1000;color:#b9ed91;letter-spacing:1px}.muted,.small{color:#b9c8ae;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.stat,.panel{background:#1b2c25;border:2px solid #304a3a;border-radius:13px;padding:10px}.stat{font-size:11px;color:#b9c8ae}.stat b{display:block;font-size:17px;color:#ffe28b}.hero{border:3px solid #66865b;border-radius:15px;padding:13px;text-align:center;background:linear-gradient(135deg,#315e43,#203b32)}.big{font-size:50px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:11px 0}.tabs button{padding:8px 2px;font-size:12px}.tabs button.active{background:#d6a94e;color:#19261d;border-color:#f2cf77}.hidden{display:none}.panel{margin:9px 0}.row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #385044}.row:last-child{border:0}.emoji{font-size:32px}.info{flex:1;min-width:0}.info strong{display:block}.tag{font-size:10px;color:#b9ed91}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px}.mapgrid,.choosegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.map,.choice{background:#22372d;border:2px solid #3c5a45;border-radius:12px;padding:10px;text-align:center}.map .emoji,.choice .emoji{font-size:34px}.map.lock{opacity:.45}.map.selected,.choice.selected{border-color:#f2cf77;background:#39452d}.bar{height:8px;background:#0d1713;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:#a6dc77}.notice{font-size:11px;color:#f1d58d;line-height:1.5}.feed{height:120px;overflow:auto;background:#101b16;border-radius:9px;padding:8px;font-size:12px;color:#c9d7c3}.foot{text-align:center;color:#809889;font-size:10px;padding:12px}.wide{width:100%}
-</style></head><body><main class="wrap">
-<header class="top"><div><div class="logo">🐾 WILDLIFE IDLE</div><div class="muted">EXPLORE • CAPTURE • EVOLUA</div></div><button id="save">Salvar</button></header>
-<div class="stats"><div class="stat">NÍVEL<b id="level">1</b></div><div class="stat">⭐ XP<b id="xp">0/50</b></div><div class="stat">🪙 MOEDAS<b id="coins">0</b></div><div class="stat">🐾 ANIMAIS<b id="owned">0</b></div></div>
-<div class="bar"><i id="xpbar" style="width:0%"></i></div>
-<section id="start" class="panel hidden"><h3>🌱 Escolha seus 3 animais iniciais</h3><p class="small">Selecione exatamente três companheiros para começar sua aventura. Você poderá capturar muitos outros durante a jornada.</p><div class="choosegrid" id="starterChoices"></div><p><button class="wide" id="startBtn" disabled>Começar aventura (0/3)</button></p></section>
-<section id="game">
-<div class="hero"><div class="big" id="mapEmoji">🌳</div><h2 id="mapName">Floresta Verde</h2><div class="muted" id="mapDesc">Sua primeira região de exploração.</div><p><b id="battleStatus">Sua equipe está pronta!</b></p><div class="actions" style="justify-content:center"><button id="explore">⚔️ Explorar região</button><button id="auto">▶️ Auto: desligado</button></div><p class="small" id="lastEvent">Escolha um mapa e comece a explorar.</p></div>
-<nav class="tabs"><button class="active" data-tab="maps">🗺️ Mapas</button><button data-tab="team">🛡️ Equipe</button><button data-tab="collection">📖 Animais</button><button data-tab="market">🛒 Mercado</button></nav>
-<section class="panel" id="maps"><h3>🗺️ Regiões de exploração</h3><div class="mapgrid" id="mapGrid"></div></section>
-<section class="panel hidden" id="team"><h3>🛡️ Sua equipe (máximo 3)</h3><p class="small">Escolha até três animais para levar às explorações.</p><div id="teamList"></div><h4>Reservas</h4><div id="reserveList"></div></section>
-<section class="panel hidden" id="collection"><h3>📖 Coleção de animais</h3><p class="small">Capture novas espécies em diferentes regiões. Cada animal tem atributos e raridade.</p><div id="collectionList"></div></section>
-<section class="panel hidden" id="market"><h3>🛒 Mercado de teste</h3><p class="small">Venda duplicatas por moedas virtuais. O mercado entre jogadores será desenvolvido em uma fase online futura.</p><div id="marketList"></div><p class="notice">Moedas são pontos virtuais sem valor de saque nesta versão.</p></section>
-</section><div class="foot">Protótipo em desenvolvimento • progresso salvo neste aparelho</div></main>
+:root{--bg:#0d1914;--panel:#192b22;--panel2:#22392d;--line:#385a43;--gold:#f2cf78;--green:#b8eb91;--muted:#b6c8b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203d2d,#0d1914 65%);color:#f6f2df;font-family:system-ui,-apple-system,sans-serif}button{font:inherit;font-weight:800;color:#fff1c7;background:#2b513b;border:1px solid #527755;border-radius:10px;padding:9px 11px}button:disabled{opacity:.35}button:active{transform:scale(.98)}.wrap{max-width:850px;margin:auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-weight:1000;font-size:22px;letter-spacing:1px;color:var(--green)}.sub,.small{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}.stat{font-size:10px;color:var(--muted)}.stat b{display:block;color:var(--gold);font-size:17px}.bar{height:8px;background:#0a120e;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#75bd67,#d4ed8b)}.hero{border:2px solid #64875c;border-radius:16px;padding:14px;text-align:center;background:linear-gradient(145deg,#315e43,#1c382b);margin:10px 0}.heroIcon{font-size:54px}.hero h2{margin:3px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.tabs button{font-size:11px;padding:9px 2px;background:#1b3025}.tabs button.active{background:var(--gold);color:#18251b;border-color:#ffe5a2}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.tile.selected{border:2px solid var(--gold)}.tile.lock{opacity:.42}.tile .emoji{font-size:34px}.row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #344c3b}.row:last-child{border:0}.emoji{font-size:31px}.info{flex:1;min-width:0}.info strong{display:block}.muted{color:var(--muted);font-size:11px}.tag{color:var(--green);font-size:10px}.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.actions button{font-size:11px;padding:6px 8px}.wide{width:100%}.notice{font-size:11px;color:#f0d38b;line-height:1.5}.feed{max-height:145px;overflow:auto;background:#0e1a14;border-radius:9px;padding:8px;font-size:12px;color:#d4e0cf}.feed div{padding:3px 0;border-bottom:1px solid #26392d}.pill{display:inline-block;border-radius:20px;background:#304c38;padding:3px 7px;font-size:10px;color:#d9edbd}.foot{text-align:center;color:#81978a;font-size:10px;padding:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sectionTitle{margin:4px 0 9px}.right{margin-left:auto}
+@media(max-width:420px){.logo{font-size:19px}.stat b{font-size:15px}.tabs button{font-size:10px}.two{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="logo">🐾 WILDLIFE IDLE</div><div class="sub">FRONTEIRA SELVAGEM • EXPLORE UM MUNDO VIVO</div></div><button id="save">Salvar</button></header>
+<div class="stats">
+<div class="stat">NÍVEL<b id="level">1</b></div><div class="stat">EXPERIÊNCIA<b id="xp">0/60</b></div><div class="stat">MOEDAS<b id="coins">0</b></div><div class="stat">BESTIÁRIO<b id="owned">0</b></div>
+</div><div class="bar"><i id="xpbar" style="width:0%"></i></div>
+<section id="start" class="panel hidden"><h3>🌿 Escolha seus companheiros</h3><p class="small">Escolha três animais para iniciar. Sua equipe poderá crescer até cinco integrantes.</p><div id="starterChoices" class="grid"></div><p><button id="startBtn" class="wide" disabled>Iniciar jornada (0/3)</button></p></section>
+<section id="game" class="hidden">
+<div class="hero"><div class="heroIcon" id="mapEmoji">🌳</div><h2 id="mapName">Bosque do Alvorecer</h2><div class="sub" id="mapDesc"></div><p><span class="pill" id="mapLevel">Nível recomendado 1</span> <span class="pill" id="teamPower">Poder 0</span></p><b id="status">Sua equipe está pronta.</b><p class="actions" style="justify-content:center"><button id="hunt">⚔️ Caçar agora</button><button id="auto">▶ Caçada automática: OFF</button></p><div class="small" id="lastEvent">Explore para encontrar animais e recursos.</div></div>
+<nav class="tabs"><button class="active" data-tab="world">🗺️ Mundo</button><button data-tab="team">🛡️ Equipe</button><button data-tab="beast">📚 Bestiário</button><button data-tab="bag">🎒 Mochila</button><button data-tab="market">🪙 Mercado</button></nav>
+<section class="panel" id="world"><h3 class="sectionTitle">🧭 Continentes selvagens</h3><div class="grid" id="mapGrid"></div><div class="panel" style="margin-top:10px"><h3>👑 Guardião da região</h3><div id="bossInfo"></div></div></section>
+<section class="panel hidden" id="team"><h3 class="sectionTitle">🛡️ Equipe de exploração <span class="tag" id="teamCount"></span></h3><p class="small">Até cinco animais ativos. Os demais ficam na reserva.</p><div id="teamList"></div><h3>Reserva</h3><div id="reserveList"></div></section>
+<section class="panel hidden" id="beast"><h3 class="sectionTitle">📚 Bestiário</h3><p class="small">Registre espécies, raridades e exemplares brilhantes.</p><div id="collectionList"></div></section>
+<section class="panel hidden" id="bag"><h3 class="sectionTitle">🎒 Mochila e recursos</h3><div id="inventory"></div><div class="two" style="margin-top:10px"><button id="buyTrap">Comprar armadilha — 12 🪙</button><button id="buyBoost">Comprar ração — 18 🪙</button></div><p class="notice">Armadilhas aumentam as chances de captura. Ração concede experiência extra na próxima caçada.</p></section>
+<section class="panel hidden" id="market"><h3 class="sectionTitle">🪙 Mercado da expedição</h3><p class="small">Venda animais da reserva para financiar suas viagens.</p><div id="marketList"></div><p class="notice">Este é um mercado local de moedas virtuais. Trocas entre jogadores e dinheiro real ainda não estão disponíveis.</p></section>
+<div class="panel"><h3 class="sectionTitle">📜 Diário da expedição</h3><div class="feed" id="feed"></div></div>
+</section><div class="foot">WildLife Idle • Protótipo original em desenvolvimento • progresso salvo neste aparelho</div></main>
 <script>
 const maps=[
-{id:0,name:'Floresta Verde',emoji:'🌳',level:1,desc:'Trilhas tranquilas e pequenos predadores.',foes:['🐿️','🦝','🦊','🦌'],pool:[0,1,2,3]},
-{id:1,name:'Planície Selvagem',emoji:'🌾',level:5,desc:'Campos abertos com animais velozes.',foes:['🦬','🐗','🐺','🦅'],pool:[2,3,4,5]},
-{id:2,name:'Deserto Antigo',emoji:'🏜️',level:12,desc:'Calor extremo e criaturas resistentes.',foes:['🦂','🐍','🦎','🐪'],pool:[4,5,6,7]},
-{id:3,name:'Montanhas Geladas',emoji:'🏔️',level:20,desc:'Neve, penhascos e grandes caçadores.',foes:['🐐','🦉','🐻','🐺'],pool:[6,7,8,9]},
-{id:4,name:'Selva Perdida',emoji:'🌴',level:30,desc:'Uma floresta densa cheia de espécies raras.',foes:['🐆','🦜','🐊','🦍'],pool:[8,9,10,11]},
-{id:5,name:'Vulcão Sombrio',emoji:'🌋',level:45,desc:'Uma região perigosa para equipes experientes.',foes:['🦎','🐉','🦅','🐅'],pool:[10,11,12,13]},
-{id:6,name:'Ilhas Místicas',emoji:'🏝️',level:60,desc:'Animais lendários em terras distantes.',foes:['🦄','🐲','🦚','🐉'],pool:[12,13,14,15]}
+{id:0,name:'Bosque do Alvorecer',e:'🌳',lv:1,desc:'Trilhas calmas, riachos e pequenos habitantes.',foes:['🐿️','🦝','🦊','🦌'],pool:[0,1,2,3],boss:'🦌 Guardião Galhaverde'},
+{id:1,name:'Campos do Trovão',e:'🌾',lv:5,desc:'Planícies abertas onde velocidade é sobrevivência.',foes:['🦬','🐗','🐺','🦅'],pool:[2,3,4,5,6],boss:'🦬 Brutus, o Chifre de Pedra'},
+{id:2,name:'Dunas de Âmbar',e:'🏜️',lv:12,desc:'Areias antigas escondem criaturas resistentes.',foes:['🦂','🐍','🦎','🐪'],pool:[5,6,7,8],boss:'🦂 Imperador das Dunas'},
+{id:3,name:'Coroa Boreal',e:'🏔️',lv:20,desc:'Picos gelados e predadores de passos silenciosos.',foes:['🐐','🦉','🐻','🐺'],pool:[4,8,9,10],boss:'🐻 Colosso Boreal'},
+{id:4,name:'Selva das Brumas',e:'🌴',lv:30,desc:'Ruínas cobertas por raízes e espécies raras.',foes:['🐆','🦜','🐊','🦍'],pool:[9,10,11,12],boss:'🐊 Ancião do Pântano'},
+{id:5,name:'Fenda Vulcânica',e:'🌋',lv:45,desc:'Cinzas e rios de lava testam os exploradores.',foes:['🦎','🐉','🦅','🐅'],pool:[11,12,13,14],boss:'🐉 Drako, o Incandescente'},
+{id:6,name:'Arquipélago Celeste',e:'🏝️',lv:60,desc:'Ilhas remotas e criaturas que viraram lendas.',foes:['🦄','🐲','🦚','🐉'],pool:[12,13,14,15],boss:'🦄 A Lenda Alada'}
 ];
 const species=[
-['Raposa-do-campo','🦊','Comum',8,5,5],['Capivara','🦫','Comum',10,7,3],['Guaxinim','🦝','Comum',7,5,7],['Cervo-dourado','🦌','Incomum',9,8,6],
-['Lobo-cinzento','🐺','Raro',15,10,9],['Águia-das-planícies','🦅','Raro',17,8,12],['Javali-feroz','🐗','Incomum',14,13,5],['Escorpião-rubi','🦂','Épico',20,9,11],
-['Urso-pardo','🐻','Épico',22,20,5],['Leopardo-das-neves','🐆','Épico',23,13,14],['Gorila-da-selva','🦍','Épico',24,22,7],['Crocodilo-ancestral','🐊','Lendário',28,25,6],
-['Tigre-de-cristal','🐅','Lendário',32,18,16],['Dragão-da-floresta','🐉','Mítico',40,30,18],['Unicórnio-selvagem','🦄','Mítico',36,25,25],['Fênix-das-ilhas','🐦','Mítico',44,22,28]
+['Raposa-do-campo','🦊','Comum',8,5,8],['Capivara-dos-rios','🦫','Comum',7,10,4],['Guaxinim-listrado','🦝','Comum',7,6,8],['Cervo-galhaverde','🦌','Incomum',10,9,7],
+['Lobo-cinzento','🐺','Raro',15,10,12],['Águia-dourada','🦅','Raro',17,8,15],['Javali-de-presas','🐗','Incomum',14,14,5],['Escorpião-rubi','🦂','Épico',20,10,12],
+['Urso-pardo','🐻','Épico',21,20,6],['Leopardo-da-neve','🐆','Épico',23,13,16],['Gorila-da-selva','🦍','Épico',21,23,8],['Crocodilo-ancestral','🐊','Lendário',28,25,7],
+['Tigre-de-cristal','🐅','Lendário',32,18,17],['Dragão-de-brasa','🐉','Mítico',40,30,19],['Unicórnio-das-nuvens','🦄','Mítico',36,25,27],['Fênix-celeste','🐦','Mítico',44,22,30]
 ];
-let data;try{data=JSON.parse(localStorage.getItem('wildlife-rpg'))||null}catch(e){data=null}
-if(!data)data={started:false,level:1,xp:0,coins:0,animals:[],team:[],map:0,next:1,auto:false};
-let selected=[];
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem('wildlife-rpg',JSON.stringify(data));$('lastEvent').textContent='Jogo salvo neste aparelho.'}
-function xpNeed(){return 50+(data.level-1)*35}
-function addXP(n){data.xp+=n;while(data.xp>=xpNeed()){data.xp-=xpNeed();data.level++;log('🎉 Você alcançou o nível '+data.level+'!');}}
-function log(t){$('lastEvent').textContent=t}
-function ownedCount(){return data.animals.length}
-function power(a){let s=species[a.s];return (s[3]+s[4]+s[5])*a.level}
-function starters(){ $('starterChoices').innerHTML=species.slice(0,8).map((s,i)=>'<div class="choice '+(selected.includes(i)?'selected':'')+'" data-id="'+i+'"><div class="emoji">'+s[1]+'</div><b>'+s[0]+'</b><div class="tag">'+s[2]+'</div><div class="small">ATQ '+s[3]+' • DEF '+s[4]+' • VEL '+s[5]+'</div></div>').join('');document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{let i=+c.dataset.id;if(selected.includes(i))selected=selected.filter(x=>x!==i);else if(selected.length<3)selected.push(i);starters();$('startBtn').disabled=selected.length!==3;$('startBtn').textContent='Começar aventura ('+selected.length+'/3)'})}
-function boot(){if(!data.started){$('game').classList.add('hidden');$('start').classList.remove('hidden');starters()}else{$('game').classList.remove('hidden');$('start').classList.add('hidden');render()}}
-$('startBtn').onclick=()=>{if(selected.length!==3)return;data.started=true;selected.forEach(s=>{let a={id:data.next++,s,level:1};data.animals.push(a);if(data.team.length<3)data.team.push(a.id)});log('Sua aventura começou! Explore a Floresta Verde.');save();boot()};
-function render(){ $('level').textContent=data.level;$('xp').textContent=data.xp+'/'+xpNeed();$('coins').textContent=data.coins;$('owned').textContent=ownedCount();$('xpbar').style.width=(data.xp/xpNeed()*100)+'%';
-let m=maps[data.map];$('mapEmoji').textContent=m.emoji;$('mapName').textContent=m.name;$('mapDesc').textContent=m.desc;$('auto').textContent=data.auto?'⏸ Auto: ligado':'▶️ Auto: desligado';
-$('mapGrid').innerHTML=maps.map(x=>{let locked=data.level<x.level;return '<div class="map '+(locked?'lock':'')+' '+(data.map===x.id?'selected':'')+'"><div class="emoji">'+x.emoji+'</div><b>'+x.name+'</b><div class="small">Nível '+x.level+'</div><button '+(locked?'disabled':'')+' onclick="chooseMap('+x.id+')">'+(locked?'🔒 Bloqueado':data.map===x.id?'Explorando':'Viajar')+'</button></div>'}).join('');
-$('teamList').innerHTML=data.team.map(id=>animalRow(data.animals.find(a=>a.id===id),false)).join('')||'<p class="small">Nenhum animal na equipe.</p>';
-$('reserveList').innerHTML=data.animals.filter(a=>!data.team.includes(a.id)).map(a=>animalRow(a,true)).join('')||'<p class="small">Sem animais na reserva.</p>';
-$('collectionList').innerHTML=data.animals.map(a=>animalRow(a,false,true)).join('');
-$('marketList').innerHTML=data.animals.filter(a=>!data.team.includes(a.id)).map(a=>{let s=species[a.s];return '<div class="row"><span class="emoji">'+s[1]+'</span><div class="info"><strong>'+s[0]+'</strong><span class="small">Nível '+a.level+' • '+s[2]+'</span></div><button onclick="sell('+a.id+')">Vender '+(8*a.level)+'🪙</button></div>'}).join('')||'<p class="small">Não há animais disponíveis para venda.</p>'}
-function animalRow(a,canAdd,plain){if(!a)return '';let s=species[a.s];let btn=plain?'':(canAdd?'<button onclick="addTeam('+a.id+')">Adicionar</button>':'<button onclick="removeTeam('+a.id+')">Retirar</button>');return '<div class="row"><span class="emoji">'+s[1]+'</span><div class="info"><strong>'+s[0]+' <span class="tag">'+s[2]+'</span></strong><span class="small">Nível '+a.level+' • Poder '+power(a)+' • ATQ '+s[3]*a.level+' DEF '+s[4]*a.level+'</span><div class="actions"><button onclick="train('+a.id+')">Treinar '+(20*a.level)+'🪙</button></div></div>'+btn+'</div>'}
-function chooseMap(id){if(data.level<maps[id].level)return;data.map=id;log('Você viajou para '+maps[id].name+'.');render()}
-function addTeam(id){if(data.team.length>=3){log('Sua equipe já tem três animais.');return}if(!data.team.includes(id))data.team.push(id);render()}
-function removeTeam(id){if(data.team.length<=1){log('Mantenha pelo menos um animal na equipe.');return}data.team=data.team.filter(x=>x!==id);render()}
-function train(id){let a=data.animals.find(x=>x.id===id),cost=20*a.level;if(!a||data.coins<cost){log('Moedas insuficientes para treinar.');return}data.coins-=cost;a.level++;addXP(5);render()}
-function sell(id){let a=data.animals.find(x=>x.id===id);if(!a||data.team.includes(id))return;data.animals=data.animals.filter(x=>x.id!==id);data.coins+=8*a.level;render();log('Animal vendido por moedas virtuais.')}
-function encounter(){let m=maps[data.map],foe=m.foes[Math.floor(Math.random()*m.foes.length)],teamPower=data.animals.filter(a=>data.team.includes(a.id)).reduce((v,a)=>v+power(a),0),difficulty=(data.map+1)*25+Math.random()*35;let win=teamPower+Math.random()*25>=difficulty;let xp=win?12+data.map*8:5+data.map*3,coins=win?6+data.map*4:2+data.map;addXP(xp);data.coins+=coins;let found='';if(win&&Math.random()<(.25+data.map*.025)){let idx=m.pool[Math.floor(Math.random()*m.pool.length)];let a={id:data.next++,s:idx,level:1};data.animals.push(a);found=' • Capturou '+species[idx][1]+' '+species[idx][0]+'!'}log((win?'Vitória contra ':'Seu grupo enfrentou ')+foe+' • +'+xp+' XP • +'+coins+' moedas'+found);render()}
-$('explore').onclick=()=>{if(!data.team.length){log('Monte sua equipe primeiro.');return}encounter()};
-$('auto').onclick=()=>{data.auto=!data.auto;render()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['maps','team','collection','market'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab))});
-$('save').onclick=()=>{save();log('Progresso salvo!')};
-setInterval(()=>{if(data.started&&data.auto)encounter()},5000);
+let data;try{data=JSON.parse(localStorage.getItem('wildlife-idle-v2'))}catch(e){data=null}
+if(!data)data={started:false,level:1,xp:0,coins:35,animals:[],team:[],map:0,next:1,auto:false,traps:5,food:0,bosses:[],last:Date.now(),feed:[],totalHunts:0};
+data.traps??=5;data.food??=0;data.bosses??=[];data.feed??=[];data.last??=Date.now();data.auto??=false;
+let chosen=[];const $=id=>document.getElementById(id);
+const need=()=>60+(data.level-1)*35;
+const spec=a=>species[a.s];
+const strength=a=>(spec(a)[3]+spec(a)[4]+spec(a)[5])*a.level;
+function note(t){data.feed.unshift(t);data.feed=data.feed.slice(0,35);$('lastEvent').textContent=t;if($('feed'))$('feed').innerHTML=data.feed.map(x=>'<div>'+x+'</div>').join('')}
+function save(silent=false){data.last=Date.now();localStorage.setItem('wildlife-idle-v2',JSON.stringify(data));if(!silent)note('💾 Progresso salvo neste aparelho.')}
+function addXP(n){data.xp+=n;while(data.xp>=need()){data.xp-=need();data.level++;note('🎉 Novo nível alcançado: '+data.level+'!');}}
+function teamPower(){return data.animals.filter(a=>data.team.includes(a.id)).reduce((n,a)=>n+strength(a),0)}
+function row(a,plain=false){let s=spec(a),shine=a.shiny?'✨ Brilhante • ':'';return '<div class="row"><span class="emoji">'+s[1]+'</span><div class="info"><strong>'+shine+s[0]+' <span class="tag">'+s[2]+'</span></strong><span class="muted">Nv. '+a.level+' • Poder '+strength(a)+' • ATQ '+s[3]*a.level+' DEF '+s[4]*a.level+' VEL '+s[5]*a.level+'</span><div class="actions">'+(!plain?'<button onclick="train('+a.id+')">Treinar '+(15*a.level)+'🪙</button>':'')+'</div></div>'+(!plain?(data.team.includes(a.id)?'<button onclick="removeTeam('+a.id+')">Retirar</button>':'<button onclick="addTeam('+a.id+')">Equipe</button>'):'')+'</div>'}
+function starters(){ $('starterChoices').innerHTML=species.slice(0,8).map((s,i)=>'<div class="tile '+(chosen.includes(i)?'selected':'')+'" data-id="'+i+'"><div class="emoji">'+s[1]+'</div><b>'+s[0]+'</b><div class="tag">'+s[2]+'</div><div class="muted">ATQ '+s[3]+' • DEF '+s[4]+' • VEL '+s[5]+'</div></div>').join('');document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{let i=+el.dataset.id;chosen=chosen.includes(i)?chosen.filter(x=>x!==i):chosen.length<3?[...chosen,i]:chosen;starters();$('startBtn').disabled=chosen.length!==3;$('startBtn').textContent='Iniciar jornada ('+chosen.length+'/3)'})}
+$('startBtn').onclick=()=>{if(chosen.length!==3)return;data.started=true;chosen.forEach(s=>{let a={id:data.next++,s,level:1,shiny:false};data.animals.push(a);data.team.push(a.id)});note('🌱 A expedição começou! Seu primeiro destino é o Bosque do Alvorecer.');save(true);boot()};
+function boot(){if(!data.started){$('start').classList.remove('hidden');$('game').classList.add('hidden');starters();return}$('start').classList.add('hidden');$('game').classList.remove('hidden');render();offlineCatchup()}
+function render(){
+$('level').textContent=data.level;$('xp').textContent=data.xp+'/'+need();$('coins').textContent=data.coins;$('owned').textContent=data.animals.length;$('xpbar').style.width=(100*data.xp/need())+'%';
+let m=maps[data.map];$('mapEmoji').textContent=m.e;$('mapName').textContent=m.name;$('mapDesc').textContent=m.desc;$('mapLevel').textContent='Nível recomendado '+m.lv;$('teamPower').textContent='Poder '+teamPower();$('auto').textContent=data.auto?'⏸ Caçada automática: ON':'▶ Caçada automática: OFF';$('teamCount').textContent=data.team.length+'/5';
+$('mapGrid').innerHTML=maps.map(x=>{let lock=data.level<x.lv;return '<div class="tile '+(lock?'lock ':'')+(x.id===data.map?'selected':'')+'"><div class="emoji">'+x.e+'</div><b>'+x.name+'</b><div class="muted">Desbloqueia no nível '+x.lv+'</div><button '+(lock?'disabled':'')+' onclick="travel('+x.id+')">'+(lock?'🔒 Bloqueado':x.id===data.map?'Visitando':'Viajar')+'</button></div>'}).join('');
+let defeated=data.bosses.includes(data.map);$('bossInfo').innerHTML='<b>'+m.boss+'</b><p class="small">'+(defeated?'Guardião derrotado! Você pode desafiá-lo novamente.':'Derrote o guardião para ganhar um grande prêmio.')+'</p><button onclick="bossFight()">'+(defeated?'Desafiar novamente':'⚔️ Enfrentar guardião')+'</button>';
+$('teamList').innerHTML=data.animals.filter(a=>data.team.includes(a.id)).map(a=>row(a)).join('')||'<p class="small">Sua equipe está vazia.</p>';
+$('reserveList').innerHTML=data.animals.filter(a=>!data.team.includes(a.id)).map(a=>row(a)).join('')||'<p class="small">Nenhum animal na reserva.</p>';
+$('collectionList').innerHTML=data.animals.map(a=>row(a,true)).join('')||'<p class="small">Seu bestiário ainda está vazio.</p>';
+$('inventory').innerHTML='<div class="row"><span class="emoji">🪤</span><div class="info"><b>Armadilhas</b><div class="muted">Usadas para capturar animais encontrados.</div></div><b>'+data.traps+'</b></div><div class="row"><span class="emoji">🥕</span><div class="info"><b>Rações</b><div class="muted">A próxima caçada ganha experiência extra.</div></div><b>'+data.food+'</b></div><div class="row"><span class="emoji">🏆</span><div class="info"><b>Caçadas concluídas</b></div><b>'+data.totalHunts+'</b></div>';
+$('marketList').innerHTML=data.animals.filter(a=>!data.team.includes(a.id)).map(a=>'<div class="row"><span class="emoji">'+spec(a)[1]+'</span><div class="info"><b>'+spec(a)[0]+'</b><div class="muted">Nv. '+a.level+' • '+spec(a)[2]+'</div></div><button onclick="sell('+a.id+')">Vender '+(10*a.level)+'🪙</button></div>').join('')||'<p class="small">Nenhum animal na reserva para vender.</p>';
+$('feed').innerHTML=data.feed.map(x=>'<div>'+x+'</div>').join('');
+}
+function travel(id){if(data.level<maps[id].lv)return;data.map=id;note('🧭 Você chegou a '+maps[id].name+'.');render()}
+function addTeam(id){if(data.team.length>=5){note('Sua equipe já está completa com cinco animais.');return}if(!data.team.includes(id))data.team.push(id);render()}
+function removeTeam(id){if(data.team.length<=1){note('Mantenha pelo menos um animal na equipe.');return}data.team=data.team.filter(x=>x!==id);render()}
+function train(id){let a=data.animals.find(x=>x.id===id),cost=a?15*a.level:0;if(!a||data.coins<cost){note('Moedas insuficientes para treinar.');return}data.coins-=cost;a.level++;addXP(6);note('💪 '+spec(a)[0]+' subiu para o nível '+a.level+'.');render()}
+function sell(id){let a=data.animals.find(x=>x.id===id);if(!a||data.team.includes(id))return;data.coins+=10*a.level;data.animals=data.animals.filter(x=>x.id!==id);note('🪙 Animal negociado por '+(10*a.level)+' moedas.');render()}
+function captureChance(){return Math.min(.78,.27+data.map*.035+(data.traps>0?.16:0))}
+function hunt(){
+if(!data.team.length){note('Monte uma equipe antes de caçar.');return}
+let m=maps[data.map],foe=m.foes[Math.floor(Math.random()*m.foes.length)],p=teamPower(),difficulty=(data.map+1)*32+Math.random()*35,win=p+Math.random()*30>=difficulty;
+let xp=win?14+data.map*9:6+data.map*4,coins=win?8+data.map*5:3+data.map*2;
+if(data.food>0){xp=Math.round(xp*1.5);data.food--}
+addXP(xp);data.coins+=coins;data.totalHunts++;
+let msg=(win?'🏅 Vitória contra ':'🛡️ Encontro difícil com ')+foe+' • +'+xp+' XP • +'+coins+' moedas.';
+if(win&&Math.random()<captureChance()){
+let idx=m.pool[Math.floor(Math.random()*m.pool.length)],shiny=Math.random()<.025;
+if(data.traps>0)data.traps--;let a={id:data.next++,s:idx,level:1,shiny};data.animals.push(a);msg+=' Captura: '+(shiny?'✨ BRILHANTE ':'')+species[idx][1]+' '+species[idx][0]+'!';
+}else if(win&&data.traps===0)msg+=' Sem armadilhas: compre mais na mochila.';
+note(msg);render();save(true)
+}
+function bossFight(){let m=maps[data.map],power=teamPower(),target=(data.map+1)*95;if(power+Math.random()*45<target){note('⚠️ '+m.boss+' resistiu. Treine sua equipe e tente novamente.');return}let reward=50+data.map*35;data.coins+=reward;addXP(45+data.map*20);data.bosses.push(data.map);if(Math.random()<.45){let idx=m.pool[m.pool.length-1],a={id:data.next++,s:idx,level:2,shiny:Math.random()<.04};data.animals.push(a);note('👑 Guardião vencido! +'+reward+' moedas e uma criatura especial: '+species[idx][0]+'!')}else note('👑 Guardião vencido! +'+reward+' moedas e muita experiência.');render();save(true)}
+$('hunt').onclick=()=>hunt();$('auto').onclick=()=>{data.auto=!data.auto;note(data.auto?'▶ Caçadas automáticas ativadas.':'⏸ Caçadas automáticas pausadas.');render();save(true)};
+$('buyTrap').onclick=()=>{if(data.coins<12){note('Moedas insuficientes.');return}data.coins-=12;data.traps+=3;note('🪤 Você comprou três armadilhas.');render()};
+$('buyBoost').onclick=()=>{if(data.coins<18){note('Moedas insuficientes.');return}data.coins-=18;data.food++;note('🥕 Ração adicionada à mochila.');render()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['world','team','beast','bag','market'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab))});
+$('save').onclick=()=>save();
+function offlineCatchup(){let now=Date.now(),elapsed=Math.max(0,now-(data.last||now));data.last=now;if(!data.auto||elapsed<60000)return;let minutes=Math.min(elapsed/60000,240),count=Math.min(240,Math.floor(minutes*12));if(count<=0)return;let wins=0,gained=0,earned=0;for(let i=0;i<count;i++){let m=maps[data.map],win=teamPower()+10>=(data.map+1)*32+Math.random()*35;let xp=win?14+data.map*9:6+data.map*4,coins=win?8+data.map*5:3+data.map*2;addXP(xp);data.coins+=coins;gained+=xp;earned+=coins;if(win)wins++;if(win&&data.traps>0&&Math.random()<.12){let idx=m.pool[Math.floor(Math.random()*m.pool.length)];data.animals.push({id:data.next++,s:idx,level:1,shiny:Math.random()<.015});data.traps--}}note('🌙 Enquanto você esteve fora: '+count+' ciclos simulados, '+wins+' vitórias, +'+gained+' XP e +'+earned+' moedas. Limite offline: 4 horas.');render();save(true)}
+setInterval(()=>{if(data.started&&data.auto){hunt()}},5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
 boot();
 </script></body></html>
